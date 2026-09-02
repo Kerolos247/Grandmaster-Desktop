@@ -1,4 +1,5 @@
-# Grandmaster Suite
+# Grandmaster Desktop
+
 
 An advanced, full-featured WPF Desktop Chess Platform integrated with a custom Minimax AI Engine, Stockfish Integration, and real-time multiplayer capabilities powered by ASP.NET Core SignalR.
 
