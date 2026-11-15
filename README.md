@@ -1,62 +1,82 @@
-# Grandmaster Desktop
+# ♟️ Grandmaster Desktop - Backend API
 
+A robust, real-time multiplayer chess backend built with **.NET 10** and **ASP.NET Core**. Designed using a **Modular Monolith** architecture to ensure clean separation of concerns across authentication, matchmaking, real-time gameplay, and daily puzzles.
 
-An advanced, full-featured WPF Desktop Chess Platform integrated with a custom Minimax AI Engine, Stockfish Integration, and real-time multiplayer capabilities powered by ASP.NET Core SignalR.
+> **⚠️ Note on Project Scope:** 
+> This repository is dedicated **exclusively to the Backend API**. The primary goal of this repository is to showcase strong backend engineering skills, clean architecture (Modular Monolith), and real-time system design. The WPF desktop client shown in the demo videos below is intentionally kept in a separate, private repository.
 
----
+## 🎥 Demos (Showcasing Backend + Client Integration)
 
-## Demo & Video Showcases
+* 🎥 [**Watch Demo Video 1 (Real-time Gameplay & Features)**](https://drive.google.com/file/d/1ra1CiaMX7S8Nhb1H4KYDz1iAk98rLVug/view?usp=drive_link)
+* 🎥 [**Watch Demo Video 2 (AI Features & Hint System)**](https://drive.google.com/file/d/1awvxAaUxd_51NbyxgjyDpj03w9swuWXf/view?usp=drive_link)
 
-Watch the live demonstration of the real-time features, AI capabilities, and gameplay mechanics:
+## ✨ Key Features
 
-* 🎥 **[Watch Demo Video 1 (Real-time Gameplay & Features)](https://drive.google.com/file/d/1ra1CiaMX7S8Nhb1H4KYDz1iAk98rLVug/view?usp=drive_link)**
-* 🎥 **[Watch Demo Video 2 (AI Features & Hint System)](https://drive.google.com/file/d/1awvxAaUxd_51NbyxgjyDpj03w9swuWXf/view?usp=drive_link)**
+* 🏗️ **Modular Monolith Architecture:** The system is divided into isolated domains (`Auth`, `Matches`, `Multiplayer`, `Puzzles`), each maintaining its own data layer and communicating through shared contracts.
+* ⚡ **Real-Time Multiplayer Engine:** Powered by **SignalR**, utilizing thread-safe collections for robust game room state management, dynamic user connection tracking, and live move broadcasting.
+* 🔐 **Strict Session Control:** JWT-based authentication integrated with SignalR to enforce single-device logins. If a user logs in from a new device, the previous session receives a real-time "force logout" event.
+* 🧩 **Puzzle Data Pipeline:** An efficient data-seeding pipeline using **Entity Framework Core** that streams and parses thousands of FEN board states and solution sequences from CSV datasets directly into the database.
+* 🤖 **AI Ready:** Designed to support client-side integrations with **Stockfish UCI** and custom **Minimax (Alpha-Beta Pruning)** AI opponents.
+* 🐳 **Containerized Infrastructure:** Database setup is fully containerized using **Docker Compose** with automated health checks for a seamless development experience.
 
----
+## 🛠️ Tech Stack
 
-## Key Features
+* **Framework:** .NET 10 / ASP.NET Core Web API
+* **Database:** PostgreSQL
+* **ORM:** Entity Framework Core (EF Core)
+* **Real-Time:** SignalR
+* **Security:** ASP.NET Core Identity, JWT Bearer Authentication
+* **Infrastructure:** Docker, Docker Compose
+* **Documentation:** Swagger / OpenAPI
 
-### Game Modes
-* **Online Multiplayer:** Low-latency real-time matchmaking and friend duels using SignalR.
-* **Offline Player vs. AI:** Play against an intelligent bot with dynamic difficulty scaling (from Beginner to Grandmaster).
-* **Local Pass & Play:** Offline 2-player mode on the same device.
+## 📂 Project Structure
 
-### AI Engine & Interactive Coaching
-* **Custom Minimax Core:** Built from scratch using Alpha-Beta Pruning, board evaluation heuristics, and best-move search algorithms.
-* **Interactive AI Coach Mode:** Assists players during offline matches against the computer by guiding strategic decision-making, offering tactical insights, and helping users improve their overall gameplay.
-* **Real-time AI Hint System:** Provides instant move recommendations and optimal tactical suggestions on demand.
-* **Non-Blocking Asynchronous AI Execution:** Offloads heavy AI depth calculations to background threads using async/await and task-based parallelism, guaranteeing a 100% responsive, freeze-free UI during intense computations.
-* **Event-Driven Evaluation Bar:** Recalculates engine position scores strictly upon move execution rather than continuously polling, saving massive CPU cycles during idle turns.
-* **Stockfish Integration:** Connected via the UCI Protocol for precision analysis and evaluation.
+```text
+ChessBackend/
+├── ChessBackend.Modules.Auth/         # User Identity, JWT Generation, and Session logic
+├── ChessBackend.Modules.Matches/      # Match history and player statistics tracking
+├── ChessBackend.Modules.Multiplayer/  # SignalR Hubs, Room Management, and Move broadcasting
+├── ChessBackend.Modules.Puzzles/      # Chess puzzles logic and CSV data seeding
+├── ChessBackend.Shared.Contracts/     # Shared DTOs and interfaces for cross-module communication
+└── ChessBackend/                      # API Gateway, App Configuration, and composition root
+```
 
-### Full Chess Logic & Rules
-* Strict adherence to standard FIDE chess rules, including En Passant, Castling, Pawn Promotion, Checkmate, and Stalemate detection.
+## 🚀 Getting Started
 
-### Rich User Experience & Audio-Visuals
-* **Audio Feedback:** Custom sound effects for regular moves.
-* **Visual Highlights:** Dynamic UI alerts for Check and Checkmate states.
-* **Move History & Review:** Complete history tracking with the ability to step back through previous moves to review missed actions.
+### Prerequisites
+* [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+* [Docker Desktop](https://www.docker.com/products/docker-desktop)
 
----
+### Installation & Setup
 
-## Architecture & Tech Stack
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Kerolos247/ChessBackend.git
+   cd ChessBackend
+   ```
 
-* **Desktop Frontend:** C# | WPF (.NET)
-* **Event-Driven Performance Optimization:** Utilizes lightweight C# events and delegates to trigger board state validations (Check/Checkmate detection) and Evaluation Bar updates exclusively when a valid move is played. This completely eliminates CPU-heavy polling loops and idle background computations.
-* **Asynchronous Processing:** Asynchronous programming model (async/await, Task) to isolate engine computation from the WPF UI dispatch thread.
-* **Backend API:** ASP.NET Core Web API
-* **Real-time Communication:** ASP.NET Core SignalR (WebSockets)
-* **Engine Protocol:** Universal Chess Interface (UCI) for Stockfish integration
-* **Algorithms:** Minimax Engine with Alpha-Beta Pruning & Positional Heuristic Evaluation
+2. **Start the PostgreSQL Database:**
+   Use Docker Compose to spin up the database container with the required configuration.
+   ```bash
+   docker-compose up -d
+   ```
 
----
+3. **Run the API:**
+   Navigate to the main API project and start the application.
+   ```bash
+   cd ChessBackend
+   dotnet run
+   ```
 
-## Project Status
+4. **Explore the API:**
+   Once the application is running, open your browser and navigate to the Swagger UI:
+   * `http://localhost:5000/swagger`
 
-> **Note:** This project is actively under development. Source code optimization and refactoring are in progress. Source code will be fully published upon the initial stable release.
+## 🧩 Database Seeding (Puzzles)
+The application includes a built-in seeder that populates the PostgreSQL database with chess puzzles. On the first run, the `PuzzleSeeder` service will detect if the puzzles table is empty and automatically read and insert the FEN board states from the configured CSV dataset.
 
----
+## 🤝 Contributing
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/Kerolos247/ChessBackend/issues).
 
-## License
-
-This project is open-source under the MIT License.
+## 📝 License
+This project is licensed under the MIT License.
