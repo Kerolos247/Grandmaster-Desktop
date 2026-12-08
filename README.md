@@ -44,15 +44,43 @@ A robust, real-time multiplayer chess backend built with **.NET 10** and **ASP.N
 
 ## Project Structure
 
-```
+```text
 ChessBackend/
-├── ChessBackend.Modules.Auth/         # User Identity, JWT Generation, and Session logic
-├── ChessBackend.Modules.Matches/      # Match history and player statistics tracking
-├── ChessBackend.Modules.Multiplayer/  # SignalR Hubs, Room Management, and Move broadcasting
-├── ChessBackend.Modules.Puzzles/      # Chess puzzles logic and CSV data seeding
-├── ChessBackend.Shared.Contracts/     # Shared DTOs and interfaces for cross-module communication
-└── ChessBackend/                      # API Gateway, App Configuration, and composition root
-
+├── ChessBackend.slnx
+├── docker-compose.yml
+├── ChessBackend/                                # Host Web API project
+│   ├── Program.cs
+│   ├── appsettings.json
+│   ├── appsettings.Development.json
+│   ├── ChessBackend.csproj
+│   └── Properties/
+│       └── launchSettings.json
+├── ChessBackend.Modules.Auth/                   # Identity and JWT authentication module
+│   ├── AuthModuleExtensions.cs
+│   ├── Application/
+│   ├── Domain/
+│   ├── Infrastructure/
+│   └── Presentation/Controllers/AuthController.cs
+├── ChessBackend.Modules.Matches/                # Match recording, history, and stats module
+│   ├── MatchesModuleExtensions.cs
+│   ├── Application/
+│   ├── Domain/
+│   ├── Infrastructure/
+│   │   └── Persistence/Migrations/
+│   └── Presentation/Controllers/MatchesController.cs
+├── ChessBackend.Modules.Puzzles/                # Puzzle retrieval, tracking, and CSV seeder module
+│   ├── PuzzlesModuleExtensions.cs
+│   ├── Application/
+│   ├── Domain/
+│   ├── Infrastructure/
+│   │   └── Persistence/PuzzleSeeder.cs
+│   └── Presentation/Controllers/PuzzleController.cs
+└── ChessBackend.Modules.Multiplayer/            # SignalR real-time multiplayer module
+    ├── MultiplayerModuleExtensions.cs
+    ├── Application/
+    ├── Domain/
+    ├── Infrastructure/
+    └── Presentation/Hubs/ChessHub.cs
 ```
 
 ## Getting Started
