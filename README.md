@@ -1,10 +1,11 @@
 # Grandmaster Desktop - Backend API
 
-**GitHub Repository:** [Kerolos247/ChessBackend](https://github.com/Kerolos247/ChessBackend)
+**Backend Repository:** [Kerolos247/ChessBackend](https://github.com/Kerolos247/ChessBackend)  
+**WPF Desktop Client Repository:** [Kerolos247/ChessEngine](https://github.com/Kerolos247/ChessEngine)
 
 A robust, real-time multiplayer chess backend built with **.NET 10** and **ASP.NET Core**. Designed using a **Modular Monolith** architecture to ensure clean separation of concerns across authentication, matchmaking, real-time gameplay, and daily puzzles.
 
-**Note:** This repository showcases the backend architecture and API implementation exclusively. The WPF client shown in the demo videos is maintained in a separate repository.
+**Note:** This repository showcases the backend architecture and API implementation exclusively. The WPF client shown in the demo videos is maintained in a separate repository: [Kerolos247/ChessEngine](https://github.com/Kerolos247/ChessEngine).
 
 ## Demos
 
@@ -95,27 +96,24 @@ ChessBackend/
 
 1. **Clone the repository:**
 
-   ```
+   ```bash
    git clone https://github.com/Kerolos247/ChessBackend.git
    cd ChessBackend
-   
    ```
 
 2. **Start the PostgreSQL Database:**
    Use Docker Compose to spin up the database container with the required configuration.
 
-   ```
+   ```bash
    docker-compose up -d
-   
    ```
 
 3. **Run the API:**
    Navigate to the main API project and start the application.
 
-   ```
+   ```bash
    cd ChessBackend
    dotnet run
-   
    ```
 
 4. **Explore the API:**
