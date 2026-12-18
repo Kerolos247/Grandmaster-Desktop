@@ -7,11 +7,11 @@ A robust, real-time multiplayer chess backend built with **.NET 10** and **ASP.N
 
 **Note:** This repository showcases the backend architecture and API implementation exclusively. The WPF client shown in the demo videos is maintained in a separate repository: [Kerolos247/ChessEngine](https://github.com/Kerolos247/ChessEngine).
 
-## Demos
+## Demos 
 
-* **Watch Demo Video 1 (Real-time Gameplay & Features):** [Google Drive Link](https://drive.google.com/file/d/1ra1CiaMX7S8Nhb1H4KYDz1iAk98rLVug/view?usp=drive_link)
+* **Watch Demo Video 1 (AI Features & Hint System):** [Google Drive Link](https://drive.google.com/file/d/1ra1CiaMX7S8Nhb1H4KYDz1iAk98rLVug/view?usp=drive_link)
 
-* **Watch Demo Video 2 (AI Features & Hint System):** [Google Drive Link](https://drive.google.com/file/d/1awvxAaUxd_51NbyxgjyDpj03w9swuWXf/view?usp=drive_link)
+* **Watch Demo Video 2 (Real-time Gameplay & Features):** [Google Drive Link](https://drive.google.com/file/d/1awvxAaUxd_51NbyxgjyDpj03w9swuWXf/view?usp=drive_link)
 
 ## Key Features
 
